@@ -5,11 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Phabs Editing | Video editing for creators and brands</title>
 <meta name="description" content="Professional video editing for YouTube, short-form content, motion graphics and effects. See the results and request a quote on WhatsApp.">
-<meta name="theme-color" content="#0A1730">
+<meta name="theme-color" content="#070D1C">
 <link rel="canonical" href="https://phabs-editing.pages.dev/">
-<link rel="alternate" hreflang="en" href="https://phabs-editing.pages.dev/">
-<link rel="alternate" hreflang="es" href="https://phabs-editing.pages.dev/es/">
-<link rel="alternate" hreflang="x-default" href="https://phabs-editing.pages.dev/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
@@ -23,105 +20,132 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0A1730;--ink:#EAF0FA;--muted:#9FB0CC;--card:#11234A;--bd:#22396B;--bd2:#34508A;--video:#060F20;--acc:#5B9BFF;--onacc:#0A1730;--acct:#7DB2FF}
+:root{--bg:#070D1C;--ink:#EAF0FA;--muted:#9AA9C4;--glass:rgba(255,255,255,.045);--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.18);--acc:#5B9BFF;--onacc:#06101F}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{font:400 17px/1.6 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg)}
-h1,h2,h3,.logo{font-family:'Space Grotesk',sans-serif;letter-spacing:-.02em}
-h1,h2,h3{line-height:1.1}
+body{font:400 17px/1.6 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);overflow-x:hidden}
+h1,h2,h3,.logo{font-family:'Space Grotesk',sans-serif;letter-spacing:-.025em}
+h1,h2,h3{line-height:1.08}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1200px;margin:0 auto;padding:0 40px}
 :focus-visible{outline:3px solid var(--acc);outline-offset:3px}
-.btn{display:inline-block;padding:14px 26px;border-radius:8px;background:var(--acc);color:var(--onacc);border:0;cursor:pointer;font:600 16px Inter,sans-serif}
-.btn:hover{filter:brightness(1.1)}
-.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--bd2)}
-header{position:sticky;top:0;z-index:5;background:rgba(10,23,48,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--bd)}
+.btn{display:inline-block;padding:14px 28px;border-radius:999px;background:var(--acc);color:var(--onacc);border:0;cursor:pointer;font:600 16px Inter,sans-serif;transition:box-shadow .25s,transform .25s}
+.btn:hover{box-shadow:0 8px 30px -4px rgba(91,155,255,.6);transform:translateY(-1px)}
+.btn.ghost{background:var(--glass);color:var(--ink);border:1px solid var(--line2)}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:20px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+header{position:sticky;top:0;z-index:5;background:rgba(7,13,28,.7);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;justify-content:space-between;align-items:center;height:72px}
-.logo{font-weight:700;font-size:22px}
-nav{display:flex;align-items:center;gap:26px;font-size:15px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:700;font-size:21px}
+.mascot{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--line2)}
+nav{display:flex;align-items:center;gap:28px;font-size:15px}
 nav a{color:var(--muted)}nav a:hover{color:var(--ink)}
-nav a.btn{padding:10px 20px;color:var(--onacc)}
-.hero{padding:72px 0}
+nav a.btn{padding:10px 22px;color:var(--onacc)}
+.hero{position:relative;overflow:hidden;padding:88px 0 96px}
+.glow{position:absolute;width:760px;height:760px;right:-180px;top:-260px;background:radial-gradient(circle,rgba(91,155,255,.34),transparent 65%);filter:blur(30px);animation:drift 16s ease-in-out infinite alternate;pointer-events:none}
+.glow.two{left:-260px;right:auto;top:140px;width:620px;height:620px;background:radial-gradient(circle,rgba(70,100,220,.26),transparent 65%);animation-duration:20s}
+@keyframes drift{to{transform:translate(-60px,50px) scale(1.12)}}
+.hero .wrap{position:relative}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:56px;align-items:center}
-.hero h1{font-size:clamp(38px,5vw,58px);margin-bottom:20px}
-.hero p{color:var(--muted);font-size:18px;max-width:46ch;margin-bottom:28px}
+.eyebrow{display:inline-block;margin-bottom:22px;padding:7px 16px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.hero h1{font-size:clamp(42px,6vw,76px);margin-bottom:22px}
+.grad{background:linear-gradient(90deg,#A9CBFF,#5B9BFF 55%,#9FDBFF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{color:var(--muted);font-size:19px;max-width:44ch;margin-bottom:32px}
 .actions{display:flex;gap:12px;flex-wrap:wrap}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px}
-.cap{padding:14px 4px 2px;font-size:15px;color:var(--muted)}
+.hero .card{padding:16px;box-shadow:0 40px 90px -30px rgba(91,155,255,.45)}
+.cap{padding:14px 6px 2px;font-size:15px;color:var(--muted)}
 .cap b{display:block;color:var(--ink);font-weight:500;font-size:17px}
-.vid{position:relative;aspect-ratio:16/9;background:var(--video);border:1px solid var(--bd);border-radius:8px;overflow:hidden}
+.vid{position:relative;aspect-ratio:16/9;background:#040916;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .vid img,.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
-.vid button{position:absolute;inset:0;width:100%;border:0;background:rgba(6,15,32,.3);cursor:pointer;display:grid;place-items:center}
-.vid button span{width:62px;height:62px;border-radius:50%;background:var(--acc);display:grid;place-items:center}
+.vid button{position:absolute;inset:0;width:100%;border:0;background:rgba(4,9,22,.28);cursor:pointer;display:grid;place-items:center;transition:background .25s}
+.vid button:hover{background:rgba(4,9,22,.1)}
+.vid button span{width:64px;height:64px;border-radius:50%;background:var(--acc);display:grid;place-items:center;box-shadow:0 0 0 8px rgba(91,155,255,.22)}
 .vid button span::after{content:"";border-left:17px solid var(--onacc);border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
-section{padding:80px 0}
-h2{font-size:clamp(28px,3.5vw,40px);margin-bottom:12px}
-.sub{color:var(--muted);margin-bottom:40px;max-width:55ch}
+.marq{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0;white-space:nowrap}
+.marq div{display:inline-flex;animation:mq 32s linear infinite}
+.marq span{padding-right:44px;font:500 14px/1 'Space Grotesk',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.marq span::before{content:"\25CF";color:var(--acc);font-size:9px;margin-right:44px;vertical-align:middle}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:92px 0}
+.label{display:block;margin-bottom:14px;font:500 14px 'Space Grotesk',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+h2{font-size:clamp(30px,4vw,48px);margin-bottom:14px}
+.sub{color:var(--muted);margin-bottom:44px;max-width:55ch}
 .works{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:28px}
-.work h3{font-size:19px;margin:14px 0 2px}
-.work p{color:var(--muted);font-size:15px}
-.short{display:flex;align-items:center;aspect-ratio:16/9;background:var(--video);border-radius:8px;overflow:hidden;outline:1px solid var(--bd);outline-offset:-1px}
+.work{padding:16px}
+.work h3{font-size:19px;margin:16px 4px 2px}
+.work p{color:var(--muted);font-size:15px;margin:0 4px 4px}
+.short{display:flex;align-items:center;aspect-ratio:16/9;background:#040916;border-radius:12px;overflow:hidden;outline:1px solid var(--line);outline-offset:-1px}
 .short .vid{width:31.64%;aspect-ratio:9/16;border:0;border-radius:0}
 .stat{flex:1;text-align:center}
-.stat strong{display:block;font:700 clamp(40px,6vw,64px)/1 'Space Grotesk',sans-serif;color:var(--acct)}
+.stat strong{display:block;font:700 clamp(40px,6vw,66px)/1 'Space Grotesk',sans-serif;background:linear-gradient(90deg,#A9CBFF,#5B9BFF);-webkit-background-clip:text;background-clip:text;color:transparent}
 .stat span{color:var(--muted);font-size:15px}
-.alt{background:var(--card);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd)}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:40px}
-.cols h3{font-size:21px;margin-bottom:8px}
-.cols h3 b{color:var(--acct)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.cols .glass{padding:30px}
+.cols h3{font-size:22px;margin-bottom:10px}
 .cols p{color:var(--muted);font-size:15.5px}
+.num{display:block;margin-bottom:18px;font:700 44px/1 'Space Grotesk',sans-serif;color:transparent;-webkit-text-stroke:1px rgba(91,155,255,.7)}
+.contact-box{padding:48px}
+.mascot-lg{display:block;width:112px;height:112px;border-radius:50%;object-fit:cover;border:2px solid var(--line2);margin-bottom:22px}
 form{display:grid;gap:14px}
 label{font-size:14px;color:var(--muted);display:grid;gap:6px}
-input,textarea{padding:12px 14px;border-radius:8px;border:1px solid var(--bd2);background:var(--card);color:var(--ink);font:inherit}
+input,textarea{padding:13px 16px;border-radius:12px;border:1px solid var(--line2);background:rgba(255,255,255,.04);color:var(--ink);font:inherit}
 input:focus,textarea:focus{border-color:var(--acc);outline:0}
 .hp{position:absolute;left:-9999px}
 #msg{min-height:24px;font-size:15px;color:var(--muted)}
-footer.site{padding:28px 0;font-size:14px;color:var(--muted);text-align:center;border-top:1px solid var(--bd)}
-@media(max-width:820px){nav a:not(.btn):not(.lang){display:none}.wrap{padding:0 24px}.short{aspect-ratio:auto;flex-direction:column;gap:16px;padding:20px}.short .vid{width:min(220px,70%)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.logo{display:flex;align-items:center;gap:12px}
-.mascot{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--bd2)}
-.mascot-lg{display:block;width:112px;height:112px;border-radius:50%;object-fit:cover;border:2px solid var(--bd2);margin-bottom:20px}
+footer.site{padding:30px 0;font-size:14px;color:var(--muted);text-align:center;border-top:1px solid var(--line)}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+@media(max-width:820px){nav a:not(.btn){display:none}.wrap{padding:0 24px}.hero{padding:56px 0 64px}.contact-box{padding:28px}.short{aspect-ratio:auto;flex-direction:column;gap:16px;padding:20px}.short .vid{width:min(220px,70%)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.glow,.marq div{animation:none}.rv{opacity:1;transform:none;transition:none}}
 </style>
+<noscript><style>.rv{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
 <header><div class="wrap"><a class="logo" href="#"><img class="mascot" src="/mascot.jpg" width="40" height="40" alt=""><span>Phabs Editing</span></a>
-<nav><a href="#results">Results</a><a href="#services">Services</a><a class="lang" href="/es/" hreflang="es" lang="es">ES</a><a class="btn" href="#contact">Get a quote</a></nav></div></header>
+<nav><a href="#results">Results</a><a href="#services">Services</a><a class="btn" href="#contact">Get a quote</a></nav></div></header>
 
 <main>
-<div class="hero"><div class="wrap grid2">
-<div><h1>Video editing that grows your channel.</h1>
-<p>Pacing, motion and color designed to hold your audience. For creators and brands.</p>
+<div class="hero"><div class="glow"></div><div class="glow two"></div><div class="wrap grid2">
+<div><span class="eyebrow glass">Video editing for creators &amp; brands</span>
+<h1>Video editing that <span class="grad">grows your channel.</span></h1>
+<p class="lead">Pacing, motion and color designed to hold your audience from the first second to the last.</p>
 <div class="actions"><a class="btn" href="#contact">Get a quote</a><a class="btn ghost" href="https://wa.me/56975473316?text=Hi%20Phabs%20Editing%2C%20I%27d%20like%20a%20quote%20for%20a%20video" target="_blank" rel="noopener">Message on WhatsApp</a></div></div>
-<div class="card"><div class="vid" data-id="R_GpeV0nE0o" data-title="7 Brutal Lessons From 5 Years of Coaching CS2"></div>
-<div class="cap"><b>7 Brutal Lessons From 5 Years of Coaching CS2</b>Pienix · Coaching de CS2</div></div>
+<div class="card glass"><div class="vid" data-id="R_GpeV0nE0o" data-title="7 Brutal Lessons From 5 Years of Coaching CS2"></div>
+<div class="cap"><b>7 Brutal Lessons From 5 Years of Coaching CS2</b>Pienix · CS2 coaching</div></div>
+</div></div>
+
+<div class="marq" aria-hidden="true"><div>
+<span>YouTube editing</span><span>Short-form</span><span>Motion graphics</span><span>Color grading</span><span>Captions</span><span>Visual effects</span>
+<span>YouTube editing</span><span>Short-form</span><span>Motion graphics</span><span>Color grading</span><span>Captions</span><span>Visual effects</span>
 </div></div>
 
 <!-- BORRADOR: confirmar que Pienix autoriza mostrar estos videos y la cifra de 1M vistas del Short. -->
-<section id="results" class="alt"><div class="wrap">
-<h2>Real results</h2><p class="sub">Educational videos for Pienix, a CS2 coach. Click to play.</p>
+<section id="results"><div class="wrap">
+<span class="label rv">01 — Results</span>
+<h2 class="rv">Real results</h2><p class="sub rv">Educational videos for Pienix, a CS2 coach. Click to play.</p>
 <div class="works">
-<article class="work"><div class="vid" data-id="6ao8ic4s73c" data-title="I traumatized my student until he got good at aiming"></div><h3>I traumatized my student until he got good at aiming</h3><p>Pienix · Most-viewed educational video</p></article>
-<article class="work"><div class="short"><div class="vid" data-id="0KWAcB5RHE8" data-title="Secret to being CONSISTENT in CS2"></div><div class="stat"><strong>1M+</strong><span>views on this Short</span></div></div><h3>Secret to being CONSISTENT in CS2</h3><p>Pienix · Educational Short</p></article>
+<article class="work glass rv"><div class="vid" data-id="6ao8ic4s73c" data-title="I traumatized my student until he got good at aiming"></div><h3>I traumatized my student until he got good at aiming</h3><p>Pienix · Most-viewed educational video</p></article>
+<article class="work glass rv"><div class="short"><div class="vid" data-id="0KWAcB5RHE8" data-title="Secret to being CONSISTENT in CS2"></div><div class="stat"><strong>1M+</strong><span>views on this Short</span></div></div><h3>Secret to being CONSISTENT in CS2</h3><p>Pienix · Educational Short</p></article>
 </div></div></section>
 
 <section id="services"><div class="wrap">
-<h2>What we do</h2><p class="sub">From raw footage to a video ready to publish.</p>
+<span class="label rv">02 — Services</span>
+<h2 class="rv">What we do</h2><p class="sub rv">From raw footage to a video ready to publish.</p>
 <div class="cols">
-<div><h3>YouTube editing</h3><p>Dynamic cuts, clean sound and a structure that holds attention from start to finish.</p></div>
-<div><h3>Short-form content</h3><p>Reels, Shorts and TikToks with captions and pacing built for each platform.</p></div>
-<div><h3>Motion and effects</h3><p>Animated graphics, color grading and visual effects that make your brand stand out.</p></div>
+<div class="glass rv"><span class="num">01</span><h3>YouTube editing</h3><p>Dynamic cuts, clean sound and a structure that holds attention from start to finish.</p></div>
+<div class="glass rv"><span class="num">02</span><h3>Short-form content</h3><p>Reels, Shorts and TikToks with captions and pacing built for each platform.</p></div>
+<div class="glass rv"><span class="num">03</span><h3>Motion and effects</h3><p>Animated graphics, color grading and visual effects that make your brand stand out.</p></div>
 </div></div></section>
 
-<section class="alt"><div class="wrap">
-<h2>How we work</h2><p class="sub">A simple process, no runaround.</p>
+<section style="padding-top:0"><div class="wrap">
+<span class="label rv">03 — Process</span>
+<h2 class="rv">How we work</h2><p class="sub rv">A simple process, no runaround.</p>
 <div class="cols">
-<div><h3><b>1.</b> You tell us</h3><p>Send your footage and what you are after: style, length and platform.</p></div>
-<div><h3><b>2.</b> You get a proposal</h3><p>We reply with a price and timeline before we start.</p></div>
-<div><h3><b>3.</b> Delivery and revisions</h3><p>You receive the video and we fine-tune it with you until it is right.</p></div>
+<div class="glass rv"><span class="num">1</span><h3>You tell us</h3><p>Send your footage and what you are after: style, length and platform.</p></div>
+<div class="glass rv"><span class="num">2</span><h3>You get a proposal</h3><p>We reply with a price and timeline before we start.</p></div>
+<div class="glass rv"><span class="num">3</span><h3>Delivery and revisions</h3><p>You receive the video and we fine-tune it with you until it is right.</p></div>
 </div></div></section>
 
-<section id="contact"><div class="wrap grid2">
+<section id="contact" style="padding-top:0"><div class="wrap"><div class="contact-box glass rv"><div class="grid2">
 <div><img class="mascot-lg" src="/mascot.jpg" width="112" height="112" alt="Phabs Editing mascot: a fluffy cat sitting next to an editing monitor" loading="lazy"><h2>Let’s talk about your project</h2>
 <p class="sub">Tell us what you need and we will reply within 24 hours.</p>
 <a class="btn" href="https://wa.me/56975473316?text=Hi%20Phabs%20Editing%2C%20I%27d%20like%20a%20quote%20for%20a%20video" target="_blank" rel="noopener">Message on WhatsApp</a></div>
@@ -132,7 +156,7 @@ footer.site{padding:28px 0;font-size:14px;color:var(--muted);text-align:center;b
 <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 <button class="btn" type="submit">Send message</button>
 <p id="msg" role="status"></p>
-</form></div></section>
+</form></div></div></div></section>
 </main>
 <footer class="site">© 2026 Phabs Editing. All rights reserved.</footer>
 
@@ -142,6 +166,8 @@ document.querySelectorAll('.vid').forEach(el=>{
   el.innerHTML=`<img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><button aria-label="Play: ${t}"><span></span></button>`;
   el.querySelector('button').onclick=()=>{el.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="${t}" allow="autoplay;encrypted-media;fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`};
 });
+const rv=document.querySelectorAll('.rv');
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});rv.forEach(el=>io.observe(el))}else{rv.forEach(el=>el.classList.add('in'))}
 const f=document.getElementById('f'),m=document.getElementById('msg');
 f.onsubmit=async e=>{
   e.preventDefault();m.textContent='Sending…';
