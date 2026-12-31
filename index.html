@@ -45,7 +45,7 @@ nav a.btn{padding:10px 22px;color:var(--onacc)}
 .glow.two{left:-260px;right:auto;top:140px;width:620px;height:620px;background:radial-gradient(circle,rgba(70,100,220,.26),transparent 65%);animation-duration:20s}
 @keyframes drift{to{transform:translate(-60px,50px) scale(1.12)}}
 .hero .wrap{position:relative}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:56px;align-items:center}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:56px;align-items:center}
 .eyebrow{display:inline-block;margin-bottom:22px;padding:7px 16px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .hero h1{font-size:clamp(42px,6vw,76px);margin-bottom:22px}
 .grad{background:linear-gradient(90deg,#A9CBFF,#5B9BFF 55%,#9FDBFF);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -66,10 +66,11 @@ nav a.btn{padding:10px 22px;color:var(--onacc)}
 .marq span::before{content:"\25CF";color:var(--acc);font-size:9px;margin-right:44px;vertical-align:middle}
 @keyframes mq{to{transform:translateX(-50%)}}
 section{padding:92px 0}
+#contact{scroll-margin-top:96px}
 .label{display:block;margin-bottom:14px;font:500 14px 'Space Grotesk',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
 h2{font-size:clamp(30px,4vw,48px);margin-bottom:14px}
 .sub{color:var(--muted);margin-bottom:44px;max-width:55ch}
-.works{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:28px}
+.works{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:28px}
 .work{padding:16px}
 .work h3{font-size:19px;margin:16px 4px 2px}
 .work p{color:var(--muted);font-size:15px;margin:0 4px 4px}
@@ -78,7 +79,7 @@ h2{font-size:clamp(30px,4vw,48px);margin-bottom:14px}
 .stat{flex:1;text-align:center}
 .stat strong{display:block;font:700 clamp(40px,6vw,66px)/1 'Space Grotesk',sans-serif;background:linear-gradient(90deg,#A9CBFF,#5B9BFF);-webkit-background-clip:text;background-clip:text;color:transparent}
 .stat span{color:var(--muted);font-size:15px}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:24px}
 .cols .glass{padding:30px}
 .cols h3{font-size:22px;margin-bottom:10px}
 .cols p{color:var(--muted);font-size:15.5px}
@@ -87,22 +88,24 @@ h2{font-size:clamp(30px,4vw,48px);margin-bottom:14px}
 .mascot-lg{display:block;width:112px;height:112px;border-radius:50%;object-fit:cover;border:2px solid var(--line2);margin-bottom:22px}
 form{display:grid;gap:14px}
 label{font-size:14px;color:var(--muted);display:grid;gap:6px}
-input,textarea{padding:13px 16px;border-radius:12px;border:1px solid var(--line2);background:rgba(255,255,255,.04);color:var(--ink);font:inherit}
+input,textarea{width:100%;min-width:0;padding:13px 16px;border-radius:12px;border:1px solid var(--line2);background:rgba(255,255,255,.04);color:var(--ink);font:inherit}
 input:focus,textarea:focus{border-color:var(--acc);outline:0}
 .hp{position:absolute;left:-9999px}
 #msg{min-height:24px;font-size:15px;color:var(--muted)}
+#msg a{color:var(--acc);text-decoration:underline}
+form .btn:disabled{opacity:.6;cursor:wait;transform:none;box-shadow:none}
 footer.site{padding:30px 0;font-size:14px;color:var(--muted);text-align:center;border-top:1px solid var(--line)}
 [hidden]{display:none!important}
 .proof{display:grid;grid-template-columns:auto 1fr;gap:36px;align-items:center;padding:32px 36px;margin-bottom:28px}
 .pstats{display:flex;gap:44px;flex-wrap:wrap}
-.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:28px}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:28px}
 .shots figure{margin:0;padding:14px}
 .shots img{display:block;width:100%;height:auto;border-radius:10px}
 .shots figcaption{padding:12px 4px 2px;color:var(--muted);font-size:15px}
 .proof strong{display:block;font:700 clamp(40px,5.5vw,64px)/1 'Space Grotesk',sans-serif;background:linear-gradient(90deg,#A9CBFF,#5B9BFF);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
 .proof small{display:block;margin-top:8px;color:var(--muted);font-size:15px}
 .proof p{color:var(--muted);font-size:17px;max-width:52ch}
-.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:24px}
 .t-card{display:flex;gap:28px;align-items:flex-start;margin:0;padding:36px}
 .t-av{flex:none;width:88px;height:88px;border-radius:50%;object-fit:cover;border:2px solid var(--line2)}
 .t-body{flex:1;min-width:0}
@@ -177,6 +180,8 @@ footer.site{padding:30px 0;font-size:14px;color:var(--muted);text-align:center;b
 <label>Your message<textarea name="message" rows="4" required maxlength="2000"></textarea></label>
 <input type="hidden" name="_subject" value="New message from the Phabs Editing site">
 <input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_url" value="https://phabsediting.com/">
 <input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 <button class="btn" type="submit">Send message</button>
 <p id="msg" role="status"></p>
@@ -206,16 +211,28 @@ const TESTIMONIALS=[
   {quote:'Phabs is an excellent editor. We’ve made over 25 million views working together. He relentlessly makes adjustments and never gives up until the video is best quality. Recommend for people who want top quality and seamless communication with their editor.',name:'Pienix',role:'CS2 coach',avatar:'pienix.jpg'},
 ];
 if(TESTIMONIALS.length){const g=document.getElementById('tgrid');TESTIMONIALS.forEach(t=>{const c=document.createElement('figure');c.className='glass t-card rv in';if(t.avatar){const a=document.createElement('img');a.className='t-av';a.src=t.avatar;a.alt=t.name;a.width=88;a.height=88;a.loading='lazy';c.appendChild(a)}const d=document.createElement('div');d.className='t-body';if(t.img){const i=document.createElement('img');i.src=t.img;i.alt='Message from '+t.name;i.loading='lazy';d.appendChild(i)}if(t.quote){const q=document.createElement('blockquote');q.textContent='\u201C'+t.quote+'\u201D';d.appendChild(q)}const fc=document.createElement('figcaption');const bb=document.createElement('b');bb.textContent=t.name;const sp=document.createElement('span');sp.textContent=t.role||'';fc.append(bb,sp);d.appendChild(fc);c.appendChild(d);g.appendChild(c)});document.getElementById('testimonials').hidden=false}
-const f=document.getElementById('f'),m=document.getElementById('msg');
+const f=document.getElementById('f'),m=document.getElementById('msg'),sb=f.querySelector('button[type=submit]');
+// Para revisar el formulario: abre https://phabsediting.com/?test#contact y envía un mensaje. Verás la respuesta exacta de FormSubmit.
+const TEST=new URLSearchParams(location.search).has('test');
 f.onsubmit=async e=>{
-  e.preventDefault();m.textContent='Sending…';let why='network';
+  e.preventDefault();if(sb.disabled)return;
+  sb.disabled=true;m.textContent='Sending…';let why='network';
+  const data=Object.fromEntries(new FormData(f));
   try{
-    const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))});
+    const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
     why='HTTP '+r.status;
     const d=await r.json();
-    why=String(d.message||('HTTP '+r.status)).slice(0,90);
-    if(!r.ok||String(d.success)!=='true')throw 0;f.reset();m.textContent='Message sent. I will get back to you soon.';
-  }catch{console.error('Form error:',why);m.textContent='Could not send your message. Please reach out on WhatsApp or Discord instead.'}
+    why=String(d.message||why);
+    if(!r.ok||String(d.success)!=='true')throw 0;
+    f.reset();m.textContent='Message sent. I will get back to you soon.';
+  }catch{
+    console.error('Form error:',why);
+    // El mensaje no se pierde: se ofrece enviarlo por WhatsApp ya escrito.
+    const a=document.createElement('a');a.target='_blank';a.rel='noopener';a.textContent='Send it on WhatsApp instead';
+    a.href='https://wa.me/56975473316?text='+encodeURIComponent(`Hi Phabs Editing, I'm ${data.name} (${data.email}).\n\n${data.message}`);
+    m.replaceChildren('Your message could not be sent from here. ',a,'.');
+    if(TEST)m.append(' [FormSubmit: '+why+']');
+  }finally{sb.disabled=false}
 };
 </script>
 </body>
