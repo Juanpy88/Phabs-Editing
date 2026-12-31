@@ -208,6 +208,7 @@ const TESTIMONIALS=[
 ];
 if(TESTIMONIALS.length){const g=document.getElementById('tgrid');TESTIMONIALS.forEach(t=>{const c=document.createElement('figure');c.className='glass t-card rv in';if(t.avatar){const a=document.createElement('img');a.className='t-av';a.src=t.avatar;a.alt=t.name;a.width=88;a.height=88;a.loading='lazy';c.appendChild(a)}const d=document.createElement('div');d.className='t-body';if(t.img){const i=document.createElement('img');i.src=t.img;i.alt='Message from '+t.name;i.loading='lazy';d.appendChild(i)}if(t.quote){const q=document.createElement('blockquote');q.textContent='\u201C'+t.quote+'\u201D';d.appendChild(q)}const fc=document.createElement('figcaption');const bb=document.createElement('b');bb.textContent=t.name;const sp=document.createElement('span');sp.textContent=t.role||'';fc.append(bb,sp);d.appendChild(fc);c.appendChild(d);g.appendChild(c)});document.getElementById('testimonials').hidden=false}
 const f=document.getElementById('f'),m=document.getElementById('msg');
+if(location.search.includes('sent=1'))m.textContent='Message sent. I will get back to you soon.';
 f.onsubmit=async e=>{
   e.preventDefault();m.textContent='Sending…';let why='network';
   try{
@@ -216,7 +217,11 @@ f.onsubmit=async e=>{
     const d=await r.json();
     why=String(d.message||('HTTP '+r.status)).slice(0,90);
     if(!r.ok||String(d.success)!=='true')throw 0;f.reset();m.textContent='Message sent. I will get back to you soon.';
-  }catch{console.error('Form error:',why);m.textContent='Could not send ('+why+'). Message me on WhatsApp.'}
+  }catch{
+    if(why==='network'){ // el navegador bloqueó la petición: se envía de forma tradicional y vuelve a la página
+      const n=document.createElement('input');n.type='hidden';n.name='_next';n.value=location.origin+location.pathname+'?sent=1#contact';f.appendChild(n);
+      f.action=FORM_ENDPOINT.replace('/ajax/','/');f.method='POST';f.submit();return}
+    console.error('Form error:',why);m.textContent='Could not send ('+why+'). Message me on WhatsApp.'}
 };
 </script>
 </body>
