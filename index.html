@@ -178,10 +178,6 @@ footer.site{padding:30px 0;font-size:14px;color:var(--muted);text-align:center;b
 <label>Name<input name="name" required maxlength="100" autocomplete="name"></label>
 <label>Email<input name="email" type="email" required maxlength="150" autocomplete="email"></label>
 <label>Your message<textarea name="message" rows="4" required maxlength="2000"></textarea></label>
-<input type="hidden" name="_subject" value="New message from the Phabs Editing site">
-<input type="hidden" name="_captcha" value="false">
-<input type="hidden" name="_template" value="table">
-<input type="hidden" name="_url" value="https://phabsediting.com/">
 <input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 <button class="btn" type="submit">Send message</button>
 <p id="msg" role="status"></p>
@@ -197,7 +193,9 @@ document.querySelectorAll('.vid').forEach(el=>{
 });
 const rv=document.querySelectorAll('.rv');
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});rv.forEach(el=>io.observe(el))}else{rv.forEach(el=>el.classList.add('in'))}
-const FORM_ENDPOINT='https://formsubmit.co/ajax/fabian.cm4@gmail.com';
+// FORMULARIO: clave de https://web3forms.com (es pública, puede ir en el código). Para cambiar el correo de destino, crea otra clave y reemplázala aquí.
+// Si la dejas vacía, el formulario abre WhatsApp con el mensaje ya escrito.
+const WEB3FORMS_KEY='fd459963-0db2-423f-8c58-921ceb4811fb';
 const CALENDAR_URL=''; // pega aquí tu link de calendario (Cal.com, Calendly...)
 const DISCORD_USER='phabs';
 const DISCORD_URL='https://discord.com/users/213855262769938433';  // opcional: https://discord.com/users/TU_ID_NUMERICO (si está vacío, el botón copia el usuario)
@@ -212,26 +210,29 @@ const TESTIMONIALS=[
 ];
 if(TESTIMONIALS.length){const g=document.getElementById('tgrid');TESTIMONIALS.forEach(t=>{const c=document.createElement('figure');c.className='glass t-card rv in';if(t.avatar){const a=document.createElement('img');a.className='t-av';a.src=t.avatar;a.alt=t.name;a.width=88;a.height=88;a.loading='lazy';c.appendChild(a)}const d=document.createElement('div');d.className='t-body';if(t.img){const i=document.createElement('img');i.src=t.img;i.alt='Message from '+t.name;i.loading='lazy';d.appendChild(i)}if(t.quote){const q=document.createElement('blockquote');q.textContent='\u201C'+t.quote+'\u201D';d.appendChild(q)}const fc=document.createElement('figcaption');const bb=document.createElement('b');bb.textContent=t.name;const sp=document.createElement('span');sp.textContent=t.role||'';fc.append(bb,sp);d.appendChild(fc);c.appendChild(d);g.appendChild(c)});document.getElementById('testimonials').hidden=false}
 const f=document.getElementById('f'),m=document.getElementById('msg'),sb=f.querySelector('button[type=submit]');
-// Para revisar el formulario: abre https://phabsediting.com/?test#contact y envía un mensaje. Verás la respuesta exacta de FormSubmit.
+const waLink=d=>'https://wa.me/56975473316?text='+encodeURIComponent(`Hi Phabs Editing, I'm ${d.name} (${d.email}).\n\n${d.message}`);
+const showWa=(before,text,d)=>{const a=document.createElement('a');a.href=waLink(d);a.target='_blank';a.rel='noopener';a.textContent=text;m.replaceChildren(before,a,'.')};
+if(!WEB3FORMS_KEY)sb.textContent='Send via WhatsApp';
+// Para revisar la página: abre https://phabsediting.com/?test#contact. Muestra si tu equipo apaga las animaciones y, al enviar, el error exacto.
 const TEST=new URLSearchParams(location.search).has('test');
+if(TEST)m.textContent='[Test] Animations: '+(matchMedia('(prefers-reduced-motion:reduce)').matches?'OFF, this device or browser asks for reduced motion':'ON')+' · Form: '+(WEB3FORMS_KEY?'email':'WhatsApp');
 f.onsubmit=async e=>{
   e.preventDefault();if(sb.disabled)return;
+  const d=Object.fromEntries(new FormData(f));
+  if(d._honey)return;
+  if(!WEB3FORMS_KEY){window.open(waLink(d),'_blank','noopener');showWa('Opening WhatsApp with your message. If it does not open, ','tap here',d);return}
   sb.disabled=true;m.textContent='Sending…';let why='network';
-  const data=Object.fromEntries(new FormData(f));
   try{
-    const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
+    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({access_key:WEB3FORMS_KEY,subject:'New message from the Phabs Editing site',from_name:'Phabs Editing site',name:d.name,email:d.email,message:d.message})});
     why='HTTP '+r.status;
-    const d=await r.json();
-    why=String(d.message||why);
-    if(!r.ok||String(d.success)!=='true')throw 0;
+    const j=await r.json();
+    why=String(j.message||(j.body&&j.body.message)||why);
+    if(!r.ok||String(j.success)!=='true')throw 0;
     f.reset();m.textContent='Message sent. I will get back to you soon.';
   }catch{
     console.error('Form error:',why);
-    // El mensaje no se pierde: se ofrece enviarlo por WhatsApp ya escrito.
-    const a=document.createElement('a');a.target='_blank';a.rel='noopener';a.textContent='Send it on WhatsApp instead';
-    a.href='https://wa.me/56975473316?text='+encodeURIComponent(`Hi Phabs Editing, I'm ${data.name} (${data.email}).\n\n${data.message}`);
-    m.replaceChildren('Your message could not be sent from here. ',a,'.');
-    if(TEST)m.append(' [FormSubmit: '+why+']');
+    showWa('Your message could not be sent from here. ','Send it on WhatsApp instead',d);
+    if(TEST)m.append(' [Error: '+why+']');
   }finally{sb.disabled=false}
 };
 </script>
